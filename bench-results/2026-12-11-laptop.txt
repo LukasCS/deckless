@@ -1,0 +1,12 @@
+BENCH=1 scripts/check.sh on a Windows laptop (Intel Core Ultra 9 275HX), in Docker limited to 4 CPUs
+(mcr.microsoft.com/dotnet/sdk:8.0, SDK 8.0.428), 2026-12-11, one run (python tools/see_it_run.py --bench).
+
+== timing run
+machine: 4 logical CPUs, Debian GNU/Linux 12 (bookworm), .NET 8.0.34
+fake OBS on ws://127.0.0.1:42847/, password on, 2000 measured switches after 200 warm-up switches
+connect and identify (50 runs)                       n=50    p50=0.494 ms  p95=22.862 ms  p99=47.105 ms  max=47.105 ms
+SetCurrentProgramScene, request to answer            n=2000  p50=0.124 ms  p95=0.240 ms  p99=0.337 ms  max=3.421 ms
+hotkey binding handled until OBS confirms            n=2000  p50=0.123 ms  p95=0.232 ms  p99=0.338 ms  max=0.990 ms
+"next scene" binding (2 reads + 1 switch)            n=500   p50=0.323 ms  p95=0.583 ms  p99=0.876 ms  max=1.506 ms
+scene changed in OBS until event arrives             n=2000  p50=0.035 ms  p95=0.077 ms  p99=0.163 ms  max=0.728 ms
+dropped until reconnected (5 runs, 1 s retry delay)  n=5     p50=1004.788 ms  p95=1008.618 ms  p99=1008.618 ms  max=1008.618 ms

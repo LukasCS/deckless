@@ -83,6 +83,13 @@ password. Full output is in `bench-results/2026-12-11.txt`.
 | Connect and identify | 3 × 50 | 0.99 to 1.13 ms | 1.68 to 2.01 ms | 82 to 94 ms (with 50 runs this is the single slowest connection) |
 | OBS drops the connection until reconnected | 3 × 5 | 1,004 to 1,005 ms | | max 1,007 ms |
 
+One run on a Windows laptop (Intel Core Ultra 9 275HX) on 2026-12-11, in Docker limited to 4 CPUs, .NET 8.0.34
+(`python tools/see_it_run.py --bench`, `bench-results/2026-12-11-laptop.txt`): scene switch p50 0.124 ms, p99
+0.337 ms; hotkey binding until OBS confirms p50 0.123 ms; "next scene" p50 0.323 ms; event p50 0.035 ms; connect
+p50 0.494 ms; reconnect 1,005 to 1,009 ms. The same run passed the 40 tests and the 12 command-line checks.
+Still not tried: the tray app, `RegisterHotKey` and a real OBS on Windows; this laptop has neither the .NET SDK
+nor OBS installed.
+
 The reconnect time is the 1 s first retry delay plus about 5 ms. These numbers are for the fake server; a
 real OBS also has to render the scene change.
 
