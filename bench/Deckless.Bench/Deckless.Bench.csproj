@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);CA2007;CA1303</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Deckless.Core/Deckless.Core.csproj" />
+    <ProjectReference Include="../../tools/FakeObs/FakeObs.csproj" />
+  </ItemGroup>
+</Project>

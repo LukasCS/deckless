@@ -1,0 +1,30 @@
+machine: 4 logical CPUs, Ubuntu 24.04.5 LTS, .NET 8.0.34
+fake OBS on ws://127.0.0.1:35801/, password on, 2000 measured switches after 200 warm-up switches
+
+connect and identify (50 runs)                       n=50    p50=0.985 ms  p95=1.804 ms  p99=93.774 ms  max=93.774 ms
+SetCurrentProgramScene, request to answer            n=2000  p50=0.179 ms  p95=0.304 ms  p99=0.445 ms  max=4.085 ms
+hotkey binding handled until OBS confirms            n=2000  p50=0.211 ms  p95=0.350 ms  p99=0.510 ms  max=6.058 ms
+"next scene" binding (2 reads + 1 switch)            n=500   p50=0.567 ms  p95=0.895 ms  p99=1.297 ms  max=6.015 ms
+scene changed in OBS until event arrives             n=2000  p50=0.057 ms  p95=0.085 ms  p99=0.126 ms  max=1.185 ms
+dropped until reconnected (5 runs, 1 s retry delay)  n=5     p50=1003.936 ms  p95=1006.336 ms  p99=1006.336 ms  max=1006.336 ms
+
+machine: 4 logical CPUs, Ubuntu 24.04.5 LTS, .NET 8.0.34
+fake OBS on ws://127.0.0.1:41083/, password on, 2000 measured switches after 200 warm-up switches
+
+connect and identify (50 runs)                       n=50    p50=1.032 ms  p95=1.678 ms  p99=85.905 ms  max=85.905 ms
+SetCurrentProgramScene, request to answer            n=2000  p50=0.218 ms  p95=0.395 ms  p99=0.635 ms  max=3.892 ms
+hotkey binding handled until OBS confirms            n=2000  p50=0.199 ms  p95=0.338 ms  p99=0.465 ms  max=5.036 ms
+"next scene" binding (2 reads + 1 switch)            n=500   p50=0.605 ms  p95=0.817 ms  p99=0.967 ms  max=4.782 ms
+scene changed in OBS until event arrives             n=2000  p50=0.053 ms  p95=0.078 ms  p99=0.121 ms  max=1.091 ms
+dropped until reconnected (5 runs, 1 s retry delay)  n=5     p50=1004.799 ms  p95=1006.984 ms  p99=1006.984 ms  max=1006.984 ms
+
+machine: 4 logical CPUs, Ubuntu 24.04.5 LTS, .NET 8.0.34
+fake OBS on ws://127.0.0.1:41425/, password on, 2000 measured switches after 200 warm-up switches
+
+connect and identify (50 runs)                       n=50    p50=1.127 ms  p95=2.006 ms  p99=81.630 ms  max=81.630 ms
+SetCurrentProgramScene, request to answer            n=2000  p50=0.213 ms  p95=0.367 ms  p99=0.575 ms  max=3.645 ms
+hotkey binding handled until OBS confirms            n=2000  p50=0.205 ms  p95=0.325 ms  p99=0.441 ms  max=5.374 ms
+"next scene" binding (2 reads + 1 switch)            n=500   p50=0.606 ms  p95=0.894 ms  p99=1.592 ms  max=4.553 ms
+scene changed in OBS until event arrives             n=2000  p50=0.058 ms  p95=0.092 ms  p99=0.142 ms  max=1.182 ms
+dropped until reconnected (5 runs, 1 s retry delay)  n=5     p50=1004.205 ms  p95=1006.579 ms  p99=1006.579 ms  max=1006.579 ms
+

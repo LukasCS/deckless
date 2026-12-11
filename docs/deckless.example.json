@@ -1,0 +1,36 @@
+{
+  "obs": {
+    "url": "ws://127.0.0.1:4455",
+    "password": ""
+  },
+  "bindings": [
+    {
+      "hotkey": "Ctrl\u002BAlt\u002B1",
+      "action": "scene",
+      "scene": "Starting Soon"
+    },
+    {
+      "hotkey": "Ctrl\u002BAlt\u002B2",
+      "action": "scene",
+      "scene": "Gameplay"
+    },
+    {
+      "hotkey": "Ctrl\u002BAlt\u002B3",
+      "action": "scene",
+      "scene": "Be Right Back"
+    },
+    {
+      "hotkey": "Ctrl\u002BAlt\u002B4",
+      "action": "scene",
+      "scene": "Ending"
+    },
+    {
+      "hotkey": "Ctrl\u002BAlt\u002BLeft",
+      "action": "previous"
+    },
+    {
+      "hotkey": "Ctrl\u002BAlt\u002BRight",
+      "action": "next"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>Deckless</AssemblyName>
+    <RootNamespace>Deckless.App</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!--
+    Some Linux builds of the .NET SDK (for example Ubuntu's dotnet-sdk-8.0 package) leave out the
+    Windows Desktop SDK. There the project references the Windows Forms reference pack directly,
+    which is enough to compile and check the app; running it needs Windows.
+  -->
+  <PropertyGroup Condition="!Exists('$(MSBuildSDKsPath)/Microsoft.NET.Sdk.WindowsDesktop')">
+    <ImportWindowsDesktopTargets>false</ImportWindowsDesktopTargets>
+  </PropertyGroup>
+  <ItemGroup Condition="!Exists('$(MSBuildSDKsPath)/Microsoft.NET.Sdk.WindowsDesktop')">
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <Using Include="System.Drawing" />
+    <Using Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Deckless.Core/Deckless.Core.csproj" />
+  </ItemGroup>
+</Project>
