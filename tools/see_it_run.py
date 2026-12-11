@@ -9,6 +9,7 @@ formatting, runs the xUnit tests, recomputes the password hash with Python, and 
 fake OBS in its own process.
 
 Not covered here, because it needs a Windows desktop: the tray app itself, RegisterHotKey, and a real OBS.
+tools/windows_check.py runs those.
 Exit code 1 when a check fails.
 """
 import pathlib

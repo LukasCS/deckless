@@ -51,7 +51,7 @@ deckless-cli check-config
 
 ## How it is tested
 
-No real OBS was used. `tools/FakeObs` is a stand-in OBS server written from the obs-websocket 5.x
+The checks that run anywhere use no real OBS. `tools/FakeObs` is a stand-in OBS server written from the obs-websocket 5.x
 protocol document. It sends Hello with a salt and challenge, checks the Identify password hash, closes
 with code 4009 on a wrong password, answers GetSceneList, GetCurrentProgramScene and
 SetCurrentProgramScene (with error 600 for an unknown scene), and sends CurrentProgramSceneChanged
@@ -65,8 +65,36 @@ events. It can also drop all clients, delay answers, or stop answering.
 4. Recomputes the password hash with Python's `hashlib` and compares it with the value in the tests.
 5. Starts the fake OBS as its own process and runs 12 `deckless-cli` checks against it, including exit code 3 for a wrong password and exit code 1 for a missing scene.
 
-What has not been tested: the tray app itself and `RegisterHotKey`, because there was no Windows machine,
-and a real OBS. Those are the next things to try on Windows with OBS 30 or later.
+The tray app, `RegisterHotKey` and a real OBS were tested later on a Windows laptop, see "On Windows with a
+real OBS" below.
+
+### On Windows with a real OBS
+
+`python tools/windows_check.py --obs <portable OBS folder> [--dotnet <dotnet.exe>]` (2026-12-11, Windows 11,
+.NET SDK 8.0.428, OBS Studio 33.0.3 with obs-websocket 5.7.6, portable mode so the test config stays in that
+folder). The script writes a test scene collection (Starting Soon, Gameplay, Be Right Back, cut transition)
+and a WebSocket password, starts OBS minimised to the tray, and reads every result back from OBS with its own
+small obs-websocket client, which shares no code with Deckless. 13 of 13:
+
+| What | Result |
+| --- | --- |
+| Release build with warnings as errors, and the 40 tests, on Windows | pass |
+| `deckless-cli` against the real OBS: `list`, `current`, `switch`, `press F22` | OBS's program scene is the one asked for |
+| A scene OBS does not have | exit code 1, OBS's own error 600 |
+| A wrong password | exit code 3 |
+| Tray app: F22 (bound to "Starting Soon"), sent with `SendInput` while another window has focus | OBS switches, 1.6 s after the tray app started (connect included) |
+| Tray app: 40 presses alternating F24 (next) and F23 (previous) | 40 of 40 on the right scene; key press to OBS's scene event p50 33.3 ms, p95 34.0 ms |
+| OBS closed and started again while the tray app runs | the tray app reconnects by itself; F22 works 0.3 s after OBS is back |
+
+The 33 ms is OBS, not Deckless: the test profile renders at 30 frames per second, and OBS changes the
+program scene on the next frame (one frame is 33.3 ms). Against the fake server the same path takes about
+0.12 ms.
+
+Two things in the test setup, not in Deckless, needed fixing on the way. With the .NET SDK installed for
+one user only (`dotnet-install.ps1`), the built `.exe` files cannot find the runtime unless `DOTNET_ROOT`
+points at it; the script now sets it. And OBS 33 asks "start in Safe Mode?" after it was stopped hard, even
+with `--disable-shutdown-check`; the script now closes OBS normally and clears that copy's `.sentinel`
+folder before starting it.
 
 ## Measured
 
@@ -87,8 +115,6 @@ One run on a Windows laptop (Intel Core Ultra 9 275HX) on 2026-12-11, in Docker 
 (`python tools/see_it_run.py --bench`, `bench-results/2026-12-11-laptop.txt`): scene switch p50 0.124 ms, p99
 0.337 ms; hotkey binding until OBS confirms p50 0.123 ms; "next scene" p50 0.323 ms; event p50 0.035 ms; connect
 p50 0.494 ms; reconnect 1,005 to 1,009 ms. The same run passed the 40 tests and the 12 command-line checks.
-Still not tried: the tray app, `RegisterHotKey` and a real OBS on Windows; this laptop has neither the .NET SDK
-nor OBS installed.
 
 The reconnect time is the 1 s first retry delay plus about 5 ms. These numbers are for the fake server; a
 real OBS also has to render the scene change.
@@ -100,6 +126,7 @@ src/Deckless.Core    OBS client, reconnecting connection, hotkey parser, config,
 src/Deckless.App     Windows tray app (WinForms, RegisterHotKey)
 src/Deckless.Cli     deckless-cli
 tools/FakeObs        fake obs-websocket 5.x server
+tools/windows_check.py  the Windows check against a real OBS
 tests/Deckless.Tests xUnit tests
 bench/Deckless.Bench timing run
 ```
