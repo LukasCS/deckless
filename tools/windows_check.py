@@ -41,6 +41,7 @@ PORT = 4466
 SCENES = ["Starting Soon", "Gameplay", "Be Right Back"]
 VK = {"F22": 0x85, "F23": 0x86, "F24": 0x87}
 results = []
+RECORD = os.environ.get("RECORD_SHOTS")   # set by tools/record_run.py: pictures of OBS's program output for the replay page
 
 
 def check(name, good, detail=""):
@@ -138,6 +139,36 @@ def wait_for_obs(password, seconds):
         except (OSError, ConnectionError):
             time.sleep(0.5)
     return None
+
+
+def picture(probe, name, note):
+    """Only when recording: OBS's own picture of the scene on program (GetSourceScreenshot); nothing on the screen."""
+    if not RECORD or probe is None:
+        return
+    scene = probe.scene()
+    shot = probe.request("GetSourceScreenshot", {"sourceName": scene, "imageFormat": "png", "imageWidth": 960})
+    data = (shot.get("responseData") or {}).get("imageData", "")
+    if data:
+        (pathlib.Path(RECORD) / f"{name}.png").write_bytes(base64.b64decode(data.split(",", 1)[1]))
+        print(f"     picture: {note}; OBS's program scene is \"{scene}\"", flush=True)
+
+
+def label_scenes(probe):
+    """Only when recording: a text source with its name in each test scene, so OBS's pictures show which scene is live."""
+    if not RECORD:
+        return
+    kinds = probe.request("GetInputKindList")["responseData"]["inputKinds"]
+    text = sorted(k for k in kinds if k.startswith("text_gdiplus"))
+    if not text:
+        return
+    background = {"Starting Soon": 0xFF5A3A1E, "Gameplay": 0xFF2E5A1E, "Be Right Back": 0xFF1E1E6E}  # OBS colours are ABGR
+    color = sorted(k for k in kinds if k.startswith("color_source"))
+    for s in SCENES:
+        if color:
+            probe.request("CreateInput", {"sceneName": s, "inputName": f"background {s}", "inputKind": color[-1], "sceneItemEnabled": True,
+                                          "inputSettings": {"color": background[s], "width": 1280, "height": 720}})
+        probe.request("CreateInput", {"sceneName": s, "inputName": f"label {s}", "inputKind": text[-1], "sceneItemEnabled": True,
+                                      "inputSettings": {"text": f"Scene: {s}", "font": {"face": "Arial", "size": 96, "style": "Bold", "flags": 1}}})
 
 
 # ---------- OBS portable config ----------
@@ -250,6 +281,8 @@ def main():
         print(f"     OBS {version['obsVersion']}, obs-websocket {version['obsWebSocketVersion']}")
         names = [s["sceneName"] for s in probe.request("GetSceneList")["responseData"]["scenes"]]
         check("OBS loaded the three test scenes", sorted(names) == sorted(SCENES), names)
+        label_scenes(probe)
+        picture(probe, "1-obs-start", "OBS started with the test scenes")
 
         def deckless(*cmd, password_env=run_env):
             return subprocess.run([str(cli), "--config", str(config), *cmd], capture_output=True, text=True,
@@ -263,6 +296,7 @@ def main():
         check("deckless-cli current", cur.stdout.strip() == probe.scene() == "Gameplay", cur.stdout.strip())
         sw = deckless("switch", "Be Right Back")
         check("deckless-cli switch: OBS's program scene changes", sw.returncode == 0 and probe.scene() == "Be Right Back", probe.scene())
+        picture(probe, "2-cli-switch", "after deckless-cli switch \"Be Right Back\"")
         pr = deckless("press", "F22")
         check("deckless-cli press F22 runs the scene binding", pr.returncode == 0 and probe.scene() == "Starting Soon", pr.stdout.strip())
         missing = deckless("switch", "No Such Scene")
@@ -281,6 +315,7 @@ def main():
             first = probe.wait_scene_event(0.5) or first
         check("tray app: F22, pressed while another program has focus, switches OBS to \"Starting Soon\"",
               first == "Starting Soon" and tray.poll() is None, f"worked {time.time() - t:.1f} s after the tray app started")
+        picture(probe, "3-tray-f22", "after F22 was pressed with the tray app running")
         lat, seen = [], []
         for i in range(40):
             key, want = ("F24", "Gameplay") if i % 2 == 0 else ("F23", "Starting Soon")
@@ -312,6 +347,7 @@ def main():
                 got = probe.wait_scene_event(0.5) or got
         check("OBS stopped and started again: the tray app reconnects by itself and F22 works again",
               got == "Starting Soon" and tray.poll() is None, f"{time.time() - back:.1f} s after OBS was back")
+        picture(probe, "4-after-restart", "after OBS was stopped and started again, and F22 was pressed")
     finally:
         if probe:
             probe.close()

@@ -1,0 +1,108 @@
+{
+"started": "2026-12-15T18:30:41-03:00",
+"date": "2026-12-15",
+"machine": "Windows 11, Intel(R) Core(TM) Ultra 9 275HX",
+"command": "D:\\MastersPlan\\JobsAPP\\.venv\\Scripts\\python.exe tools\\windows_check.py --obs C:\\Users\\lukas\\Tools\\obs-studio-33.0.3-portable --dotnet C:\\Users\\lukas\\AppData\\Local\\Microsoft\\dotnet\\dotnet.exe",
+"exit_code": 0,
+"duration_s": 37.4,
+"lines": [
+{
+"t": 1.36,
+"text": "ok   dotnet build -c Release, warnings as errors, on Windows 1.2 s"
+},
+{
+"t": 4.26,
+"text": "ok   the 40 xUnit tests pass on Windows Passed!  - Failed:     0, Passed:    40, Skipped:     0, Total:    40, Duration: 1 s - Deckless.Tests.dll (net8.0)"
+},
+{
+"t": 7.85,
+"text": "ok   OBS starts minimised to the tray and its WebSocket server accepts the password OBS ready after 3.6 s"
+},
+{
+"t": 7.87,
+"text": "     OBS 33.0.3, obs-websocket 5.7.6"
+},
+{
+"t": 7.87,
+"text": "ok   OBS loaded the three test scenes ['Be Right Back', 'Gameplay', 'Starting Soon']"
+},
+{
+"t": 7.89,
+"text": "     picture: OBS started with the test scenes; OBS's program scene is \"Gameplay\""
+},
+{
+"t": 8.12,
+"text": "ok   deckless-cli list shows OBS's scenes with * on the live one   Starting Soon | * Gameplay |   Be Right Back"
+},
+{
+"t": 8.34,
+"text": "ok   deckless-cli current Gameplay"
+},
+{
+"t": 8.56,
+"text": "ok   deckless-cli switch: OBS's program scene changes Be Right Back"
+},
+{
+"t": 8.58,
+"text": "     picture: after deckless-cli switch \"Be Right Back\"; OBS's program scene is \"Be Right Back\""
+},
+{
+"t": 8.81,
+"text": "ok   deckless-cli press F22 runs the scene binding F22 -> program scene: Starting Soon"
+},
+{
+"t": 9.03,
+"text": "ok   a scene OBS does not have: exit code 1 and OBS's message SetCurrentProgramScene failed with code 600: No source was found by the name of `No Such Scene` within the canvas `Main`"
+},
+{
+"t": 9.22,
+"text": "ok   a wrong password: exit code 3 OBS refused the password."
+},
+{
+"t": 9.77,
+"text": "ok   tray app: F22, pressed while another program has focus, switches OBS to \"Starting Soon\" worked 0.5 s after the tray app started"
+},
+{
+"t": 9.78,
+"text": "     picture: after F22 was pressed with the tray app running; OBS's program scene is \"Starting Soon\""
+},
+{
+"t": 11.1,
+"text": "ok   tray app: 40 presses of F24 (next) and F23 (previous) each land on the right scene 40 of 40; key press to OBS's scene event p50 33.3 ms, p95 33.7 ms, max 35.4 ms"
+},
+{
+"t": 18.35,
+"text": "ok   OBS stopped and started again: the tray app reconnects by itself and F22 works again 0.0 s after OBS was back"
+},
+{
+"t": 18.38,
+"text": "     picture: after OBS was stopped and started again, and F22 was pressed; OBS's program scene is \"Starting Soon\""
+},
+{
+"t": 34.8,
+"text": "13 of 13"
+}
+],
+"shots": [
+{
+"t": 7.89,
+"file": "shot-01.png",
+"source": "1-obs-start.png"
+},
+{
+"t": 8.58,
+"file": "shot-02.png",
+"source": "2-cli-switch.png"
+},
+{
+"t": 9.78,
+"file": "shot-03.png",
+"source": "3-tray-f22.png"
+},
+{
+"t": 18.38,
+"file": "shot-04.png",
+"source": "4-after-restart.png"
+}
+]
+}

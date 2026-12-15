@@ -11,6 +11,10 @@ server (obs-websocket 5.x, included in OBS 28 and later).
 - **Tray menu:** connection status, a scene list to click, the active hotkeys, open or reload the config.
 - **`deckless-cli`:** the same OBS and config code as a terminal tool that runs on Windows, macOS and Linux.
 
+**See it: https://lukascs.github.io/deckless/** (a recording of a real run on 2026-12-15 on Windows 11 with a real OBS 33:
+the build, the tests, deckless-cli and the tray app's hotkeys, played back step by step with OBS's own pictures of
+the live scene. A tray app and OBS cannot run in a browser tab; run it yourself with "Build and run" below.)
+
 ## Config
 
 The tray app makes `%APPDATA%\Deckless\deckless.json` on first start. Edit it and choose **Reload config**.

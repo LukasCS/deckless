@@ -1,0 +1,30 @@
+{
+ "name": "Deckless",
+ "repo": "https://github.com/LukasCS/deckless",
+ "where": "a Windows 11 laptop (Intel Core Ultra 9 275HX, .NET SDK 8, OBS Studio 33.0.3 portable with obs-websocket 5.7.6)",
+ "why_recorded": "Deckless is a Windows tray app that listens for global hotkeys and talks to a running OBS; neither can run in a browser tab, so this page shows a recorded run instead.",
+ "summary": "A Windows tray app that switches OBS scenes with global hotkeys, so a streamer can change scenes from inside a game without a Stream Deck. In this run tools/windows_check.py builds the solution on Windows, runs the 40 tests, starts a real OBS minimised to the tray, and runs deckless-cli and then the tray app against it: F22, F23 and F24 are pressed with keybd_event, and every result is read back from OBS by a separate obs-websocket client in the script. The pictures are OBS's own pictures of the scene on program (GetSourceScreenshot); for the recording each test scene got a coloured background and a text with its name, so the pictures show which scene is live.",
+ "how_to_run": [
+  "git clone https://github.com/LukasCS/deckless && cd deckless",
+  "dotnet build Deckless.sln -c Release",
+  "src\\Deckless.App\\bin\\Release\\net8.0-windows\\Deckless.exe      # the tray app; config in %APPDATA%\\Deckless\\deckless.json",
+  "python tools/windows_check.py --obs C:/path/to/obs-studio-portable [--dotnet C:/path/to/dotnet.exe]   # the run recorded here",
+  "python tools/record_run.py -- python tools/windows_check.py --obs C:/path/to/obs-studio-portable   # record it again"
+ ],
+ "step_pattern": "^(ok|FAIL|     picture|\\d+ of \\d+)",
+ "numbers": [
+  ["What", "Result"],
+  ["Release build with warnings as errors, and the 40 tests, on Windows", "pass"],
+  ["deckless-cli against the real OBS: list, current, switch, press F22", "OBS's program scene is the one asked for"],
+  ["A scene OBS does not have", "exit code 1, OBS's own error 600"],
+  ["A wrong password", "exit code 3"],
+  ["Tray app: 40 presses alternating F24 (next) and F23 (previous)", "40 of 40 on the right scene; key press to OBS's scene event p50 33.3 ms, p95 34.0 ms"],
+  ["OBS closed and started again while the tray app runs", "the tray app reconnects by itself; F22 works 0.3 s after OBS is back"],
+  ["Against the fake OBS server (Linux VM): hotkey binding handled until OBS confirms", "p50 0.20 to 0.21 ms"]
+ ],
+ "numbers_note": "From the README (the Windows check of 2026-12-11 and the timing run). The 33 ms is OBS, not Deckless: the test profile renders at 30 frames per second and OBS changes the program scene on the next frame.",
+ "notes": [
+  "Not in the pictures: the tray icon and its menu. Taking them would have meant putting windows on the desktop of the laptop in use; the run only puts two tray icons there while it runs.",
+  "The coloured backgrounds and scene-name texts are added by tools/windows_check.py only when it is recorded (RECORD_SHOTS is set); the checks are the same either way."
+ ]
+}
