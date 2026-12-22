@@ -138,3 +138,13 @@ bench/Deckless.Bench timing run
 ## License
 
 MIT
+
+## Screenshots
+
+![The replay page](docs/replay.png)
+
+![Recorded run, step 1](docs/recording/shot-01.png)
+
+![Recorded run, step 2](docs/recording/shot-02.png)
+
+![Recorded run, step 3](docs/recording/shot-03.png)
